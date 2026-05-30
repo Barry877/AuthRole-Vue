@@ -18,3 +18,12 @@ export const authorizeRole = (data: RoleAuthorizePayload) => {
     })
 }
 
+export const getRoleList = () => {
+    return axios<Role[]>({
+        url: '/api/role/roleList',
+        method: 'GET'
+    })
+}
+
+
+

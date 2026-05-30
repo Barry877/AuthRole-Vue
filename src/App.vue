@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 import {onMounted, ref} from "vue";
-import {getAllPermission, getRoleList, type Role} from "@/http/role.ts";
+import {getRoleList, type Role} from "@/http/role.ts";
 
 const isHide = ref(true);
 
@@ -9,7 +9,7 @@ const roleList = ref<Role[]>([]);
 
 
 onMounted(async () => {
-
+  roleList.value = await getRoleList();
 })
 
 // 打开遮罩层
